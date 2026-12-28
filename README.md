@@ -1,9 +1,7 @@
 # jamf-recovery-lock
 
-A legacy Jamf maintenance utility retained while Jamf remains deployed. It rotates
-Recovery Lock passwords on managed Apple silicon Macs and stores confirmed
-passwords in 1Password. PostgreSQL holds pending rotations and the existing
-1Password item mapping.
+Rotate Recovery Lock passwords on Apple silicon Macs managed by Jamf Pro and
+store confirmed passwords in 1Password.
 
 ## 🔄 Execution
 
@@ -11,6 +9,7 @@ Each invocation validates configuration, reconciles once, logs a summary and exi
 Kubernetes CronJobs in wood-ops own scheduling, retries and concurrency. Per-device
 failures continue through the fleet and produce a non-zero exit status.
 
+PostgreSQL tracks pending rotations and the 1Password item for each Mac.
 A rotation is saved as `prepared` before Jamf submission, then `pending` with the
 returned command UUID. Only an acknowledged `SET_RECOVERY_LOCK` command **and** a
 matching Jamf-reported password permit a 1Password update. The candidate remains in
@@ -60,7 +59,7 @@ updated. A recorded preparation time excludes earlier commands; legacy grace-che
 dates cannot identify a submission. Incomplete or ambiguous history and failed
 commands retain the candidate for repair. Dry-run reads the old schema without migrating it.
 
-## 🔎 Recovery failures
+## 🔎 Recovery Failures
 
 Apple requires the correct current password to change an existing Recovery Lock.
 Generating another candidate does not repair incorrect current-password knowledge.
