@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.4](https://github.com/woodleighschool/jamf-recovery-lock/compare/v3.1.3...v3.1.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **go:** update module github.com/deploymenttheory/go-sdk-jamfpro-v2 (v0.18.0 → v0.19.0) ([#130](https://github.com/woodleighschool/jamf-recovery-lock/issues/130)) ([6d69e6e](https://github.com/woodleighschool/jamf-recovery-lock/commit/6d69e6e12fde001f4c144c15f53cc1990f53d575))
+* **go:** update module github.com/jackc/pgx/v5 (v5.13.0 → v5.14.0) ([#134](https://github.com/woodleighschool/jamf-recovery-lock/issues/134)) ([4a55eea](https://github.com/woodleighschool/jamf-recovery-lock/commit/4a55eea08fe9e7a987aa4b7e2a7db47527431c32))
+* **go:** update module github.com/jackc/pgx/v5 (v5.14.0 → v5.14.1) ([#136](https://github.com/woodleighschool/jamf-recovery-lock/issues/136)) ([cb07801](https://github.com/woodleighschool/jamf-recovery-lock/commit/cb07801ce7b54180399f90e91b77d34092ba4d19))
+
 ## [3.1.3](https://github.com/woodleighschool/jamf-recovery-lock/compare/v3.1.2...v3.1.3) (2026-12-17)
 
 
